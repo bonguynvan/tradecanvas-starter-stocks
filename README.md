@@ -60,11 +60,9 @@ Restart `npm run dev`. The widget then reads bars from that server through `udfF
 instead of the CSV, and asks it for new bars every 10 seconds. The server must allow
 requests from the page's origin (CORS).
 
-`udfFeed` needs **@tradecanvas/chart 2.10.0 or later**. This starter depends on `^2.9.0`,
-so `src/udf.ts` looks `udfFeed` up at run time: on 2.9.x it is missing, the widget shows a
-message and falls back to the sample data. Run `npm install @tradecanvas/chart@latest` to
-get it, and on 2.10.0 or later you can import it directly:
-`import { udfFeed } from '@tradecanvas/chart'`.
+A datafeed written for TradingView's charting library (its JS API) works the same way:
+`feed: feedFromJsApi(datafeed)`, then `await feed.ready()` before making the widget. See
+[Moving from TradingView](https://tradecanvas.dev/docs/from-tradingview/).
 
 **Any other backend.** Pass `feed:` a `DataFeed` (an object with `getBars` for history and
 `subscribeBars` for live bars), or `adapter:` an adapter. See

@@ -63,9 +63,6 @@ const widget = new ChartWidget(container, {
 widget.setSettings({ timezone: 'exchange' });
 
 if (!udf) {
-  if (udfUrl) {
-    widget.toast('VITE_UDF_URL is set, but udfFeed needs @tradecanvas/chart 2.10.0 or later. Showing the sample data.', 'error');
-  }
   try {
     widget.setData(await loadDailyBars(SAMPLE_CSV));
   } catch (error) {

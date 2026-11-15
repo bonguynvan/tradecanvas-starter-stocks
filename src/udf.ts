@@ -1,23 +1,12 @@
-import type { DataFeed } from '@tradecanvas/chart';
-
-/** What `udfFeed` returns: a DataFeed that can say when the server's /config has answered. */
-type UdfFeed = DataFeed & { ready(): Promise<unknown> };
-type UdfFeedFactory = (options: { url: string }) => UdfFeed;
+import { udfFeed, type DataFeed } from '@tradecanvas/chart';
 
 /**
- * A feed reading a UDF server (`/config`, `/symbols`, `/search`, `/history`),
- * or `null` when the installed @tradecanvas/chart has no `udfFeed`.
- *
- * `udfFeed` arrived in @tradecanvas/chart 2.10.0. This looks it up at run time
- * so the starter still builds against 2.9.x. On 2.10.0 or later you can write
- * `import { udfFeed } from '@tradecanvas/chart'` instead.
+ * A feed reading a UDF server (`/config`, `/symbols`, `/search`, `/history`).
+ * It waits for the server's /config, so the chart knows which timeframes the
+ * server serves and builds the others (weeks and months from days).
  */
-export async function createUdfFeed(url: string): Promise<UdfFeed | null> {
-  const lib: Record<string, unknown> = await import('@tradecanvas/chart');
-  const make = lib['udfFeed'];
-  if (typeof make !== 'function') return null;
-  const feed = (make as UdfFeedFactory)({ url });
-  // Wait for /config, so the chart knows which timeframes the server serves.
+export async function createUdfFeed(url: string): Promise<DataFeed> {
+  const feed = udfFeed({ url });
   await feed.ready();
   return feed;
 }
