@@ -9,6 +9,9 @@ and MACD in the light theme. Weekly and monthly bars are built from the daily on
 > synthetic bars for a made-up ticker, `DEMO`, made by a seeded random walk
 > (`scripts/generate-sample-data.mjs`). Do not read anything into them.
 
+
+Live: https://tradecanvas.dev/starters/stocks/
+
 ![The stock chart: DEMO on daily candles with SMA 50, SMA 200, volume and MACD](docs/screenshot.png)
 
 ## Run it
@@ -38,7 +41,7 @@ Or try it without installing anything:
 - `src/sampleData.ts` reads the CSV (`date,open,high,low,close,volume`; lines starting
   with `#` are comments) and stamps each day at midnight New York time.
 - `src/udf.ts` makes the UDF feed described below.
-- `.github/workflows/pages.yml` publishes the app on GitHub Pages on every push to `main`
+- `.github/workflows/pages.yml` publishes your copy on GitHub Pages on every push to `main`
   (turn it on once under Settings > Pages > Source: GitHub Actions).
 
 ## Use your own data
