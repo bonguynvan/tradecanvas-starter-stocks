@@ -11,7 +11,7 @@
     "sample-data": "node scripts/generate-sample-data.mjs"
   },
   "dependencies": {
-    "@tradecanvas/chart": "^2.11.1"
+    "@tradecanvas/chart": "^3.0.0"
   },
   "devDependencies": {
     "typescript": "~7.0.2",
